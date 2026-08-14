@@ -3,8 +3,13 @@
 Build script for Glaydson Gonzaga - Catalogo de Experiencias
 
 Assembles the modular source files (src/layout, src/components) plus the
-external css/js/assets into a single deployable index.html at the project
-root. Run this after editing any file under src/ to regenerate index.html.
+external css/js/assets into three deployable pages at the project root:
+
+  index.html                     -> home (capa, sobre, cardápio, contato)
+  massagens-terapeuticas.html    -> relaxante, reflexologia, facial, drenagem
+  massagens-esportivas.html      -> miofascial, pedras quentes, ventosaterapia
+
+Run this after editing any file under src/ to regenerate the pages.
 
 Usage:
     python3 build.py
@@ -20,30 +25,15 @@ def read(relpath):
 LAYOUT = 'src/layout'
 COMPONENTS = 'src/components'
 
-# Order in which page sections are assembled
-component_order = [
-    '01-cover.html',
-    '02-about.html',
-    '03-menu.html',
-    '04-service-relaxante.html',
-    '05-service-reflexologia.html',
-    '06-service-facial.html',
-    '07-service-drenagem.html',
-    '08-service-miofascial.html',
-    '09-service-pedras-quentes.html',
-    '10-service-ventosaterapia.html',
-    '11-contact.html',
-]
-
-def build():
-    head = read(f'{LAYOUT}/head.html')
+def assemble(title, nav_file, component_order):
+    head = read(f'{LAYOUT}/head.html').replace('__TITLE__', title)
     shared_defs = read(f'{LAYOUT}/shared-defs.html')
-    nav = read(f'{LAYOUT}/nav.html')
+    nav = read(f'{LAYOUT}/{nav_file}')
     main_js = read('js/main.js')
 
     body_sections = '\n'.join(read(f'{COMPONENTS}/{name}') for name in component_order)
 
-    html = f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 {head}
@@ -59,10 +49,47 @@ def build():
 </html>
 """
 
-    out_path = os.path.join(ROOT, 'index.html')
-    with open(out_path, 'w', encoding='utf-8') as f:
-        f.write(html)
-    print(f'Built {out_path} ({len(html):,} bytes)')
+PAGES = [
+    (
+        'index.html',
+        'Glaydson Gonzaga · Massoterapeuta',
+        'nav-home.html',
+        ['01-cover.html', '02-about.html', '03-menu.html', 'contact.html'],
+    ),
+    (
+        'massagens-terapeuticas.html',
+        'Massagens Terapêuticas · Glaydson Gonzaga',
+        'nav-terapeuticas.html',
+        [
+            'page-hero-terapeuticas.html',
+            '04-service-relaxante.html',
+            '05-service-reflexologia.html',
+            '06-service-facial.html',
+            '07-service-drenagem.html',
+            'contact.html',
+        ],
+    ),
+    (
+        'massagens-esportivas.html',
+        'Massagens Esportivas · Glaydson Gonzaga',
+        'nav-esportivas.html',
+        [
+            'page-hero-esportivas.html',
+            '08-service-miofascial.html',
+            '09-service-pedras-quentes.html',
+            '10-service-ventosaterapia.html',
+            'contact.html',
+        ],
+    ),
+]
+
+def build():
+    for filename, title, nav_file, component_order in PAGES:
+        html = assemble(title, nav_file, component_order)
+        out_path = os.path.join(ROOT, filename)
+        with open(out_path, 'w', encoding='utf-8') as f:
+            f.write(html)
+        print(f'Built {out_path} ({len(html):,} bytes)')
 
 if __name__ == '__main__':
     build()
