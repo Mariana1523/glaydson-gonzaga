@@ -6,8 +6,8 @@ Assembles the modular source files (src/layout, src/components) plus the
 external css/js/assets into three deployable pages at the project root:
 
   index.html                     -> home (capa, sobre, cardápio, contato)
-  massagens-terapeuticas.html    -> relaxante, reflexologia, facial, drenagem
-  massagens-esportivas.html      -> miofascial, pedras quentes, ventosaterapia
+  massagens-terapeuticas.html    -> relaxante, reflexologia, facial, pedras quentes, ventosaterapia
+  massagens-esportivas.html      -> miofascial, drenagem
 
 Run this after editing any file under src/ to regenerate the pages.
 
@@ -65,7 +65,8 @@ PAGES = [
             '04-service-relaxante.html',
             '05-service-reflexologia.html',
             '06-service-facial.html',
-            '07-service-drenagem.html',
+            '09-service-pedras-quentes.html',
+            '10-service-ventosaterapia.html',
             'contact.html',
         ],
     ),
@@ -76,8 +77,7 @@ PAGES = [
         [
             'page-hero-esportivas.html',
             '08-service-miofascial.html',
-            '09-service-pedras-quentes.html',
-            '10-service-ventosaterapia.html',
+            '07-service-drenagem.html',
             'contact.html',
         ],
     ),
